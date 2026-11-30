@@ -84,7 +84,7 @@ With a staircase selected, yellow handles in the Scene view set its size by eye.
 |---|---|---|
 | Total Rise | Top of the stair | Riser Count, a whole step at a time, with Total Rise following at the same riser height |
 | Width | Side of the first tread (on a spiral, its outer end) | Width |
-| Landing | Front of the landing or winder turn | Landing After Riser, a riser at a time |
+| Landing | Under the front of the landing or winder turn, pointing up | Landing After Riser, a riser at a time |
 | Landing Depth | Back of a straight, U or split landing | Landing Depth |
 | Well Gap | On the landing, at the side of the first flight a U or returning split stair turns towards | Well Gap: drag it out to open a gallery between the flights |
 | Landing Gap | On the landing, at the side of the first flight an L or sideways split stair turns towards | Landing Gap; drag it back to the first flight to remove the gap |
@@ -125,7 +125,7 @@ Every handle change can be undone.
 | Setting | What it does |
 |---|---|
 | Turn | Which way an L, U, curved or spiral stair turns, seen going up |
-| Landing After Riser | Risers below the landing; 0 puts it halfway |
+| Landing After Riser | Risers below the landing. Tick **Halfway** to keep it halfway as the riser count changes; the field shows which riser that is |
 | Landing Depth | Depth of a straight, U or split landing; 0 makes it as deep as the flight after it is wide. An L landing is as deep as the stair is wide |
 | Well Gap | Gap between the flights of a U stair, or between a split stair's first flight and the upper flights returning beside it. The landing spans it, with the railing along its edge, so a wide gap makes a gallery between the flights |
 | Landing Gap | A stretch of landing before the second flight of an L stair, or before each upper flight of a split stair that goes sideways, with the railing along it. 0 for none |
