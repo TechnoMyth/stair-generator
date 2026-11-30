@@ -400,7 +400,9 @@ The materials are **Oak** for treads, **Paint** for risers and stringers, **Maho
 rooms. Their grain and wear are baked into textures, so they use each pipeline's standard Lit (or Standard) shader and
 can be copied into your project. They tile once a metre, to suit the stairs' world-scale UVs.
 
-In Play mode, press **1** to **9** to move between the stations, or **Tab** for the next one. Everything is baked.
+In Play mode, press **1** to **9** to move between the stations, or **Tab** for the next one. Press **F** to walk:
+**WASD** or the arrow keys move, **Shift** runs and dragging with the right mouse button looks around. The number keys
+still jump to a station, and **F** goes back to the tour. Everything is baked.
 
 ## Scripting
 
