@@ -56,6 +56,33 @@
   outline-color: #8DB4DE;
 }
 
+/* The TechnoMyth lockup at every width, then the product name after a divider */
+.md-header__button.md-logo {
+  display: inline-block;
+}
+
+/* On narrow screens the menu button stays first, before the lockup */
+.md-header__button[for="__drawer"] {
+  order: -1;
+}
+
 .md-header__button.md-logo img {
-  height: 1.8rem;
+  height: 1.6rem;
+  width: auto;
+}
+
+.md-header__title {
+  margin-left: 0.4rem;
+  border-left: 1px solid #252C36;
+  padding-left: 0.8rem;
+}
+
+@media screen and (max-width: 44.9375em) {
+  .md-header__button.md-logo img {
+    height: 1.1rem;
+  }
+
+  .md-header__title {
+    padding-left: 0.6rem;
+  }
 }

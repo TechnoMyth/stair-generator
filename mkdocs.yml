@@ -6,7 +6,7 @@ copyright: © TechnoMyth
 docs_dir: docs
 theme:
   name: material
-  logo: assets/technomyth-cube-simple.svg
+  logo: assets/technomyth-lockup-bar.svg
   favicon: assets/technomyth-cube-simple.svg
   font:
     text: Inter
