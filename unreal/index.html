@@ -1,0 +1,2227 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Procedural staircases and railings for game engines">
+      
+      
+      
+        <link rel="canonical" href="https://docs.technomyth.com/stair-generator/unreal/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="changelog/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/technomyth-cube-simple.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Manual - Stair Generator</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#stair-generator-for-unreal-engine" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Stair Generator" class="md-header__button md-logo" aria-label="Stair Generator" data-md-component="logo">
+      
+  <img src="../assets/technomyth-lockup-bar.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Stair Generator
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Manual
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/TechnoMyth/stair-generator" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Stair Generator" class="md-nav__button md-logo" aria-label="Stair Generator" data-md-component="logo">
+      
+  <img src="../assets/technomyth-lockup-bar.svg" alt="logo">
+
+    </a>
+    Stair Generator
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/TechnoMyth/stair-generator" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unreal Engine
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Unreal Engine
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parts-of-a-staircase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parts of a staircase
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shaping-a-staircase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shaping a staircase
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Shaping a staircase">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#viewport-handles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Viewport handles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#size-and-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Size and steps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layouts-and-turns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layouts and turns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#split-stairs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Split stairs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#curved-and-spiral-stairs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Curved and spiral stairs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-bottom-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The bottom step
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sides-and-underneath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sides and underneath
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#railings-on-a-staircase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Railings on a staircase
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#railing-style" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Railing style
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#railings-on-their-own" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Railings on their own
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#presets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Presets
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Presets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#your-own-staircases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your own staircases
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#materials-and-uvs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Materials and UVs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#collision-walking-and-vr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collision, walking and VR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#levels-of-detail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Levels of detail
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#baking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Baking
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checking-a-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking a level
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Performance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-showcase-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Showcase map
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scripting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scripting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unity
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Unity
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Manual
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unity/changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parts-of-a-staircase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parts of a staircase
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shaping-a-staircase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shaping a staircase
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Shaping a staircase">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#viewport-handles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Viewport handles
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#size-and-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Size and steps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layouts-and-turns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layouts and turns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#split-stairs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Split stairs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#curved-and-spiral-stairs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Curved and spiral stairs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-bottom-step" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The bottom step
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sides-and-underneath" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sides and underneath
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#railings-on-a-staircase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Railings on a staircase
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#railing-style" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Railing style
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#railings-on-their-own" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Railings on their own
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#presets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Presets
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Presets">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#your-own-staircases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Your own staircases
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#materials-and-uvs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Materials and UVs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#collision-walking-and-vr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collision, walking and VR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#levels-of-detail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Levels of detail
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#baking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Baking
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checking-a-level" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking a level
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#performance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Performance
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-showcase-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Showcase map
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scripting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scripting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="stair-generator-for-unreal-engine">Stair Generator for Unreal Engine<a class="headerlink" href="#stair-generator-for-unreal-engine" title="Permanent link">&para;</a></h1>
+<p>Stair Generator builds staircases and railings at real-world sizes from a handful of settings: straight, landing, L,
+U and split stairs, winders, curved and spiral stairs, with nosed treads, stringers, turned balusters, newel posts,
+moulded handrails, curtails and volutes. Stairs update as you edit them, come with collision that's comfortable to
+walk and teleport on, and bake to static mesh assets for shipping.</p>
+<p>It supports Unreal Engine 5.6, 5.7 and 5.8, on Windows and Android, including Meta Quest. Every length is in
+centimetres.</p>
+<p>To read this manual in Unreal, choose <strong>Tools &gt; Stair Generator Manual</strong>, or press <strong>Manual</strong> at the top of a
+staircase's or railing's Details panel. It opens in your web browser.</p>
+<h2 id="contents">Contents<a class="headerlink" href="#contents" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="#quick-start">Quick start</a></li>
+<li><a href="#parts-of-a-staircase">Parts of a staircase</a></li>
+<li><a href="#shaping-a-staircase">Shaping a staircase</a></li>
+<li><a href="#railing-style">Railing style</a></li>
+<li><a href="#railings-on-their-own">Railings on their own</a></li>
+<li><a href="#presets">Presets</a></li>
+<li><a href="#materials-and-uvs">Materials and UVs</a></li>
+<li><a href="#collision-walking-and-vr">Collision, walking and VR</a></li>
+<li><a href="#levels-of-detail">Levels of detail</a></li>
+<li><a href="#baking">Baking</a></li>
+<li><a href="#checking-a-level">Checking a level</a></li>
+<li><a href="#performance">Performance</a></li>
+<li><a href="#the-showcase-map">The Showcase map</a></li>
+<li><a href="#scripting">Scripting</a></li>
+<li><a href="#limits">Limits</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+<h2 id="quick-start">Quick start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Open the <strong>Place Actors</strong> panel (<strong>Window &gt; Place Actors</strong>) and pick the <strong>Stair Generator</strong> category. It lists
+   the Staircase, the Railing and one staircase per preset; the presets are described under <a href="#presets">Presets</a>.
+   Grand Staircase (Dog-Leg) is a good first try.</li>
+<li>Drag it into the viewport. The pivot is the middle of the bottom step's front, on the floor, and the stair climbs
+   along its red (+X) axis. A spiral's pivot is the centre of its column instead, so it stays put as the stair
+   widens. To copy a staircase you've changed, duplicate it as you would any actor.</li>
+<li>With it selected, drag the <strong>Total Rise</strong> handle in the viewport up towards the floor above: it adds or removes
+   whole steps, keeping each step as high as it was. To fit a floor height exactly, type it into <strong>Total Rise</strong>, or
+   set <strong>Riser Height</strong> for the step height you want. The line at the top of the Details panel shows the pitch and
+   the comfort figure, two risers plus the tread depth.</li>
+<li>Under <strong>Materials</strong> in the Details panel, set <strong>Tread Material</strong> for treads and landings, <strong>Structure Material</strong>
+   for risers, stringers and the underside, and <strong>Railing Material</strong> for railings.</li>
+<li>Before packaging, choose <strong>Tools &gt; Bake All Stairs in Level</strong>.</li>
+</ol>
+<h2 id="parts-of-a-staircase">Parts of a staircase<a class="headerlink" href="#parts-of-a-staircase" title="Permanent link">&para;</a></h2>
+<p>The settings use the usual joinery terms:</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rise, Total Rise</td>
+<td>Height climbed: one step's rise, or floor to floor for the whole stair</td>
+</tr>
+<tr>
+<td>Riser</td>
+<td>The upright face of a step. Riser height = Total Rise / Riser Count</td>
+</tr>
+<tr>
+<td>Tread Depth</td>
+<td>How deep a step is from riser face to riser face, not counting the nosing: the going in British joinery, the run in the US</td>
+</tr>
+<tr>
+<td>Tread, Nosing</td>
+<td>The step you stand on, and its front edge that overhangs the riser below</td>
+</tr>
+<tr>
+<td>Stringer</td>
+<td>The board along each side of a flight. A <em>closed</em> stringer runs above the steps; a <em>cut</em> one is cut to the steps' shape under the tread ends</td>
+</tr>
+<tr>
+<td>Newel post</td>
+<td>The post at each end of a railing and at its corners</td>
+</tr>
+<tr>
+<td>Baluster</td>
+<td>The upright spindles between handrail and stringer or treads</td>
+</tr>
+<tr>
+<td>Landing, Winder</td>
+<td>A flat platform where the stair pauses or turns; winders are steps that fan round a turn instead</td>
+</tr>
+<tr>
+<td>Curtail, Volute</td>
+<td>A bottom step that curls round at its end; a handrail scroll that curls over it</td>
+</tr>
+<tr>
+<td>Soffit</td>
+<td>The sloped ceiling under a flight</td>
+</tr>
+<tr>
+<td>Walk line</td>
+<td>The line up the middle of a flight, where a curved stair's tread depth is measured</td>
+</tr>
+</tbody>
+</table>
+<p>Comfortable stairs have risers of 15 to 22 cm, a tread depth of 22 to 32 cm, and two risers plus the tread depth
+between 55 and 70 cm. The Details panel warns outside these, and when a handrail is lower than 85 cm.</p>
+<h2 id="shaping-a-staircase">Shaping a staircase<a class="headerlink" href="#shaping-a-staircase" title="Permanent link">&para;</a></h2>
+<p>Select a staircase to see its settings. The Details panel shows only the settings that do something for the chosen
+layout and options; for example Well Gap appears only on a U stair, and the curtail settings only when the start step
+is a curtail. Problems with the settings show at the top of the panel, above the <strong>Bake</strong>, <strong>Add Stairwell Railing</strong>
+and <strong>Manual</strong> buttons.</p>
+<h3 id="viewport-handles">Viewport handles<a class="headerlink" href="#viewport-handles" title="Permanent link">&para;</a></h3>
+<p>With a staircase selected, yellow handles in the viewport set its size by eye. Click one and drag it:</p>
+<table>
+<thead>
+<tr>
+<th>Handle</th>
+<th>Where it is</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total Rise</td>
+<td>Top of the stair</td>
+<td>Riser Count, a whole step at a time, with Total Rise following at the same riser height</td>
+</tr>
+<tr>
+<td>Width</td>
+<td>Side of the first tread (on a spiral, its outer end)</td>
+<td>Width</td>
+</tr>
+<tr>
+<td>Landing</td>
+<td>Under the front of the landing or winder turn, pointing up</td>
+<td>Landing After Riser, a riser at a time</td>
+</tr>
+<tr>
+<td>Landing Depth</td>
+<td>Back of a straight, U or split landing</td>
+<td>Landing Depth</td>
+</tr>
+<tr>
+<td>Well Gap</td>
+<td>On the landing, at the side of the first flight a U or returning split stair turns towards</td>
+<td>Well Gap: drag it out to open a gallery between the flights</td>
+</tr>
+<tr>
+<td>Landing Gap</td>
+<td>On the landing, at the side of the first flight an L or sideways split stair turns towards</td>
+<td>Landing Gap; drag it back to the first flight to remove the gap</td>
+</tr>
+<tr>
+<td>Branch Width</td>
+<td>Far edge of a split stair's right upper flight, on its first tread</td>
+<td>Branch Width</td>
+</tr>
+<tr>
+<td>Top Landing</td>
+<td>Top edge</td>
+<td>Top Landing Depth; drag it back to the top step to remove the top landing</td>
+</tr>
+<tr>
+<td>Inner Radius</td>
+<td>Centre of a curved stair, on the floor, or the edge of a spiral's column</td>
+<td>Inner Radius: a curved stair's centre moves, a spiral's column grows</td>
+</tr>
+<tr>
+<td>Curve Angle</td>
+<td>Outer end of a curved or spiral stair</td>
+<td>Curve Angle</td>
+</tr>
+</tbody>
+</table>
+<p>Every handle change can be undone.</p>
+<h3 id="size-and-steps">Size and steps<a class="headerlink" href="#size-and-steps" title="Permanent link">&para;</a></h3>
+<p>These are under <strong>Layout</strong> and <strong>Treads</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total Rise</td>
+<td>Floor to floor height. Typing a new one adds or removes steps to keep the risers about as high, then fits them to it exactly</td>
+</tr>
+<tr>
+<td>Riser Count</td>
+<td>Number of steps up, counting the step onto each landing and onto the top floor. Changing it keeps the risers as high as they are, so the stair gets taller or shorter</td>
+</tr>
+<tr>
+<td>Riser Height</td>
+<td>Height of each step. Changing it keeps Riser Count, so the stair gets taller or shorter. It's Total Rise divided by Riser Count, not stored separately</td>
+</tr>
+<tr>
+<td>Tread Depth</td>
+<td>Depth of each step, riser face to riser face. Curved and spiral stairs work it out from Curve Angle instead</td>
+</tr>
+<tr>
+<td>Width</td>
+<td>Each flight, outside to outside; stringers are inside this width</td>
+</tr>
+<tr>
+<td>Top Landing Depth</td>
+<td>A nosed strip at the top for meeting the upper floor; 0 for none</td>
+</tr>
+<tr>
+<td>Nosing</td>
+<td>Square, Chamfered, Bullnose (half round) or Rounded front edges</td>
+</tr>
+<tr>
+<td>Nosing Overhang, Tread Thickness</td>
+<td>How far a tread overhangs the riser below, and how thick it is</td>
+</tr>
+</tbody>
+</table>
+<p>Riser Count and Total Rise keep the riser height only when you change them in the Details panel. Set from Blueprint,
+Python or C++, each changes on its own; see <a href="#scripting">Scripting</a>.</p>
+<h3 id="layouts-and-turns">Layouts and turns<a class="headerlink" href="#layouts-and-turns" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Layout</th>
+<th>Shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Straight</td>
+<td>One flight</td>
+</tr>
+<tr>
+<td>Straight With Landing</td>
+<td>Two flights in a line with a landing between</td>
+</tr>
+<tr>
+<td>L-Shaped</td>
+<td>Two flights at right angles with a square quarter landing</td>
+</tr>
+<tr>
+<td>U-Shaped (Dog-Leg)</td>
+<td>Two flights side by side going opposite ways with a half landing</td>
+</tr>
+<tr>
+<td>Curved</td>
+<td>One flight curving round an arc</td>
+</tr>
+<tr>
+<td>Spiral</td>
+<td>Treads fanning round a central column</td>
+</tr>
+<tr>
+<td>Split</td>
+<td>A wide first flight up to a landing, then two narrower flights, one on each side (a bifurcated or imperial stair)</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Turn</td>
+<td>Which way an L, U, curved or spiral stair turns, seen going up</td>
+</tr>
+<tr>
+<td>Landing After Riser</td>
+<td>Risers below the landing. Tick <strong>Halfway</strong> to keep it halfway as the riser count changes; the field shows which riser that is</td>
+</tr>
+<tr>
+<td>Landing Depth</td>
+<td>Depth of a straight, U or split landing; 0 makes it as deep as the flight after it is wide. An L landing is as deep as the stair is wide</td>
+</tr>
+<tr>
+<td>Well Gap</td>
+<td>Gap between the flights of a U stair, or between a split stair's first flight and the upper flights returning beside it. The landing spans it, with the railing along its edge, so a wide gap makes a gallery between the flights</td>
+</tr>
+<tr>
+<td>Landing Gap</td>
+<td>A stretch of landing before the second flight of an L stair, or before each upper flight of a split stair that goes sideways, with the railing along it. 0 for none</td>
+</tr>
+<tr>
+<td>Turn Style</td>
+<td>Landing, or Winders: steps that fan round the turn from the newel post on the inside, each a riser higher</td>
+</tr>
+<tr>
+<td>Winders Per Quarter</td>
+<td>2 to 6. A U stair turns two quarters, so 3 per quarter gives 6 winders. Each winder after the first is a riser taken from the flights</td>
+</tr>
+</tbody>
+</table>
+<p>Round the outside of a winder turn, the stringer and railing follow the winder nosings, with a post at each corner.
+On the inside, the newel post takes the handrail in low from the first flight and out high to the second.</p>
+<h3 id="split-stairs">Split stairs<a class="headerlink" href="#split-stairs" title="Permanent link">&para;</a></h3>
+<p>A split stair climbs one wide flight to a landing, then divides into two mirrored upper flights.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Split Style</td>
+<td>Return: the upper flights turn back alongside the first, one on each side, like two U stairs. Sideways: they go off left and right, like two L stairs</td>
+</tr>
+<tr>
+<td>Branch Width</td>
+<td>Width of each upper flight; 0 makes them as wide as the first</td>
+</tr>
+<tr>
+<td>Outer Railing</td>
+<td>A railing down the outer side of one upper flight, round the back of the landing and up the other</td>
+</tr>
+<tr>
+<td>Outer Railing Type</td>
+<td>Balustrade, or Wall Handrail for a landing between walls</td>
+</tr>
+</tbody>
+</table>
+<p>Left and Right Railing run up the first flight, along the landing and up the side of that side's upper flight
+nearer the middle. Each upper flight takes the stringer settings of its own sides, seen going up it. Add Stairwell
+Railing isn't offered, as there are two tops: a railing that starts or ends at a split stair's Left or Right joins
+the top of that side's upper flight, at its side nearer the middle.</p>
+<h3 id="curved-and-spiral-stairs">Curved and spiral stairs<a class="headerlink" href="#curved-and-spiral-stairs" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Inner Radius</td>
+<td>Radius of the inside edge of a curved stair, or of a spiral's column</td>
+</tr>
+<tr>
+<td>Curve Angle</td>
+<td>How far the stair turns, in degrees, from the first riser to the top (up to three full turns)</td>
+</tr>
+</tbody>
+</table>
+<p>The tread depth is measured along the walk line down the middle of the flight, so it comes from the radius and
+angle; the line at the top of the Details panel shows it. A spiral's treads run into its column, and it has no inner stringer or railing. A spiral turns about its
+pivot, the centre of the column, and its first step starts beside the pivot, climbing along +X; changing its width
+moves only the outside edge.</p>
+<h3 id="the-bottom-step">The bottom step<a class="headerlink" href="#the-bottom-step" title="Permanent link">&para;</a></h3>
+<p>These are under <strong>Start Step</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start Step</td>
+<td>None; Bullnose, where the step's front bows out; or Curtail Left, Right or Both, where the step curls round in a half circle at that end, with the newel post and stringer standing on the curl</td>
+</tr>
+<tr>
+<td>Start Step Extension</td>
+<td>How far the bottom step reaches out beyond a normal step</td>
+</tr>
+<tr>
+<td>Curtail Segments</td>
+<td>Smoothness of each curl</td>
+</tr>
+<tr>
+<td>Curtail Volute</td>
+<td>Over a curtail, end the handrail in a volute instead of a newel post: it eases down to level and scrolls outward round the curl to an eye, with balusters standing on the curl</td>
+</tr>
+<tr>
+<td>Flare</td>
+<td>The first flight's bottom steps fan out on Both sides, the Left or the Right. The nosing returns round the flared ends, and on a flared side the newel post and stringer stand on the last flared step. On an L or U stair, flare the outer side</td>
+</tr>
+<tr>
+<td>Flare Steps, Flare Width, Flare Curve</td>
+<td>How many steps fan out, how far the bottom one reaches past the flight on each side, and whether the step ends sweep round (Smooth) or follow a straight line (Linear)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sides-and-underneath">Sides and underneath<a class="headerlink" href="#sides-and-underneath" title="Permanent link">&para;</a></h3>
+<p>These are under <strong>Construction</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Risers</td>
+<td>Off for open risers</td>
+</tr>
+<tr>
+<td>Riser Thickness</td>
+<td>Thickness of the risers</td>
+</tr>
+<tr>
+<td>Left/Right Stringer</td>
+<td>A stringer on that side, seen going up. Without one, the tread ends show and balusters stand on the treads</td>
+</tr>
+<tr>
+<td>Left/Right Stringer Style</td>
+<td>Closed, a straight board above the steps that balusters stand on; or Cut, cut to the steps under the treads, whose nosings return round their ends over it, with balusters standing on the tread ends</td>
+</tr>
+<tr>
+<td>Stringer Thickness, Stringer Above, Stringer Depth</td>
+<td>Board thickness, how far its top is above the nosings, and its depth (raised if too shallow to cover the steps)</td>
+</tr>
+<tr>
+<td>Underside</td>
+<td>Open, showing the treads and risers from below; Soffit, a sloped ceiling under each flight; or Solid, closed down to the floor like a stair with a cupboard under it</td>
+</tr>
+<tr>
+<td>Landing Thickness</td>
+<td>Thickness of landings and the top landing</td>
+</tr>
+</tbody>
+</table>
+<h3 id="railings-on-a-staircase">Railings on a staircase<a class="headerlink" href="#railings-on-a-staircase" title="Permanent link">&para;</a></h3>
+<p>These are under <strong>Railings</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left/Right Railing</td>
+<td>A railing on that side, seen going up. On an L or U stair it continues round the landing; on a split stair, see <a href="#split-stairs">Split stairs</a></td>
+</tr>
+<tr>
+<td>Left/Right Railing Type</td>
+<td>Balustrade, with balusters and newel posts; or Wall Handrail, a handrail on the wall beside the stair. The wall is taken to be at the stair's edge</td>
+</tr>
+</tbody>
+</table>
+<p>How the railings look is set by the staircase's <a href="#railing-style">railing style</a>.</p>
+<h2 id="railing-style">Railing style<a class="headerlink" href="#railing-style" title="Permanent link">&para;</a></h2>
+<p>Staircases and standalone railings share these settings, under <strong>Railing</strong> and <strong>Wall Handrail</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Height</td>
+<td>Top of the handrail above the step nosings, or above the floor on level runs</td>
+</tr>
+<tr>
+<td>Handrail, Handrail Width, Handrail Height</td>
+<td>Round, Mushroom (rounded top on a narrower base), Moulded (a Victorian crowned rail), Rectangular or None, and its size</td>
+</tr>
+<tr>
+<td>Balusters, Baluster Width</td>
+<td>None, Square, Round, Turned Vase or Turned Bobbin; turned ones have square blocks at each end</td>
+</tr>
+<tr>
+<td>Balusters Per Tread</td>
+<td>1 to 4 on each step of a flight</td>
+</tr>
+<tr>
+<td>Baluster Spacing</td>
+<td>Largest centre-to-centre spacing on level runs</td>
+</tr>
+<tr>
+<td>Newels, Newel Width, Newel Projection</td>
+<td>None, Square (with a moulded cap) or Turned (square up past the handrail, then turned with a ball finial), its width, and how far it rises above the handrail</td>
+</tr>
+<tr>
+<td>Round Sides</td>
+<td>Sides on turned and round parts: more is smoother and costs more triangles</td>
+</tr>
+<tr>
+<td>Wall Clearance</td>
+<td>Gap between the wall and a wall handrail</td>
+</tr>
+<tr>
+<td>Bracket Spacing</td>
+<td>Largest distance between a wall handrail's brackets</td>
+</tr>
+</tbody>
+</table>
+<p>A wall handrail has no balusters or newel posts. It runs as one rail round landings, winders and curves on brackets
+spread evenly along it.</p>
+<h2 id="railings-on-their-own">Railings on their own<a class="headerlink" href="#railings-on-their-own" title="Permanent link">&para;</a></h2>
+<p>For galleries, balconies and landing edges, place a <strong>Railing</strong> from the Stair Generator category of Place Actors.
+It follows the points of its spline, <strong>Path</strong>.</p>
+<ul>
+<li>Select the Path component and edit its points as with any spline: drag a point, Alt-drag it to add one after it,
+  or right-click the spline for <strong>Add Spline Point Here</strong> and <strong>Delete Spline Point</strong>. Each point is a spot on the
+  floor; points can differ in height, and the railing then runs down the slope with its balusters upright. Only the
+  points are used, not the curve between them.</li>
+<li>Tick <strong>Closed Loop</strong> on the Path to join the last point back to the first.</li>
+<li><strong>Newel Placement</strong> puts newel posts at <strong>Every Point</strong>, at the <strong>Ends And Corners</strong>, or at the <strong>Ends Only</strong>.</li>
+<li><strong>Start At</strong> and <strong>End At</strong> join an end to a staircase's top newel post: pick the staircase and the side. That
+  end moves to the post and shares it instead of drawing a second one, and follows the staircase when you change or
+  move it. Closed railings don't join staircases.</li>
+</ul>
+<p>To give a Blueprint actor of your own a railing, add a Spline component and a <strong>Railing</strong> component to it. The
+railing follows the actor's first spline, or the one named in <strong>Spline</strong> under the advanced settings.</p>
+<p><strong>Add Stairwell Railing</strong>, in a staircase's Details panel, adds the balustrade round the opening in the floor above
+the stair, attached to the staircase. It runs back from the left top newel along the stairwell, across, and up to
+the right top newel, joined at both ends, and reaches back as far as the stair needs headroom (2 m under a 25 cm
+floor). Edit its points to fit the room, or delete the points on a side that's against a wall. On an L or U stair
+it's sized for the top flight. It isn't offered on curved, spiral and split stairs.</p>
+<h2 id="presets">Presets<a class="headerlink" href="#presets" title="Permanent link">&para;</a></h2>
+<p>Each preset is a starting point: drag one from the Stair Generator category of <strong>Place Actors</strong> to place a new
+staircase, then change it to suit. A preset sets the shape and railing style only.</p>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grand Staircase (Dog-Leg)</td>
+<td>A Victorian U stair with a half landing, a curtail bottom step, turned balusters and newels and a moulded rail</td>
+</tr>
+<tr>
+<td>Grand Staircase (Straight)</td>
+<td>A wide straight flight up to a gallery, curtails on both sides, balustrades on both sides</td>
+</tr>
+<tr>
+<td>Grand Staircase (Flared)</td>
+<td>A straight flight whose bottom four steps fan out, with a bullnose first step and cut stringers</td>
+</tr>
+<tr>
+<td>Grand Staircase (Curved)</td>
+<td>A wide flight curving through 140°, with balustrades on both sides</td>
+</tr>
+<tr>
+<td>Grand Staircase (Split)</td>
+<td>An imperial stair: a 1.8 m flight up to a half landing, then two 1.1 m flights returning beside it, with curtails on both sides and wall handrails round the landing</td>
+</tr>
+<tr>
+<td>Attic Stair</td>
+<td>A narrow, steep stair between walls with a wall handrail</td>
+</tr>
+<tr>
+<td>Back Stair</td>
+<td>A plain servants' stair with square balusters and newels</td>
+</tr>
+<tr>
+<td>Winding Stair</td>
+<td>A narrow back stair turning a corner on three winders, with a balustrade inside and a wall handrail outside</td>
+</tr>
+<tr>
+<td>Spiral Stair</td>
+<td>A compact spiral round a column, with open treads and a slim outer railing</td>
+</tr>
+<tr>
+<td>Cellar Stair</td>
+<td>An open-riser stair with a wall handrail</td>
+</tr>
+<tr>
+<td>Georgian Stair (Dog-Leg)</td>
+<td>A U stair with a cut string, slender round balusters three to a tread, and a plain rail ending in a volute over a curtail</td>
+</tr>
+<tr>
+<td>Modern Open-Riser Stair</td>
+<td>A straight open-riser flight with square-edged treads, slim square balusters and a flat-topped rail</td>
+</tr>
+</tbody>
+</table>
+<p>To apply a preset to a staircase you already have, call <strong>Apply Preset</strong> on its Staircase component from a
+Blueprint or Python (see <a href="#scripting">Scripting</a>).</p>
+<h3 id="your-own-staircases">Your own staircases<a class="headerlink" href="#your-own-staircases" title="Permanent link">&para;</a></h3>
+<p>To reuse a staircase you've set up, make it a Blueprint: select it and choose <strong>Convert to Blueprint Class</strong> from
+the <strong>Blueprints</strong> menu or the right-click menu. Every copy of the Blueprint starts with its settings, and you can
+change each copy in the level. Identical copies share one baked mesh.</p>
+<h2 id="materials-and-uvs">Materials and UVs<a class="headerlink" href="#materials-and-uvs" title="Permanent link">&para;</a></h2>
+<p>A staircase or railing draws with three materials, set under <strong>Materials</strong> in its Details panel:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Parts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tread Material</td>
+<td>Treads, landings and the top landing</td>
+</tr>
+<tr>
+<td>Structure Material</td>
+<td>Risers, stringers, the soffit or solid underside, and a spiral's column</td>
+</tr>
+<tr>
+<td>Railing Material</td>
+<td>Handrails, balusters, newel posts, wall brackets and volutes</td>
+</tr>
+</tbody>
+</table>
+<p>Empty slots use the engine's default material, and Map Check points them out. Textures are mapped at world scale:
+one unit of texture space is one metre, projected along each face, so a texture tiles evenly whatever the stair's
+size and never stretches. Tiling or trim textures suit this best. Each slot can use any material. The levels of
+detail use the same materials, and baked meshes keep the three slots, named Treads, Structure and Railing.</p>
+<h2 id="collision-walking-and-vr">Collision, walking and VR<a class="headerlink" href="#collision-walking-and-vr" title="Permanent link">&para;</a></h2>
+<p>Each staircase has two kinds of collision:</p>
+<ul>
+<li><strong>Walk surface</strong>: a hidden mesh made of a smooth ramp through the step nosings plus the landings, winders and
+  shaped bottom steps. Characters walk up it without stepping, and VR players don't bob. It starts at the front edge
+  of the bottom tread, so a character steps up onto the first step. Its collision is set by <strong>Walk Surface
+  Profile</strong>, under <strong>Collision</strong>. To teleport onto stairs, give it a profile your teleport trace hits, or build your
+  navigation mesh over it if your teleport uses navigation.</li>
+<li><strong>Railing boxes</strong>: a box per railing span and newel post on the visible mesh, so players can't walk through
+  railings, with the collision set by <strong>Collision Profile</strong>. The treads have no collision of their own; the walk
+  surface stands in for them.</li>
+</ul>
+<p>Both profiles are Block All by default. Standalone railings have railing boxes only.</p>
+<h2 id="levels-of-detail">Levels of detail<a class="headerlink" href="#levels-of-detail" title="Permanent link">&para;</a></h2>
+<p><strong>Lod Levels</strong>, under <strong>Rendering</strong> (1 to 3, default 3), adds simpler versions of a staircase or railing. Every level
+keeps the same shapes, so switching doesn't pop:</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>What's simpler</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LOD0</td>
+<td>Full detail</td>
+</tr>
+<tr>
+<td>LOD1</td>
+<td>Half the sides on turned and round parts, and half the curtail segments</td>
+</tr>
+<tr>
+<td>LOD2</td>
+<td>A quarter of the sides, and turned parts and handrails with about half their profile points</td>
+</tr>
+</tbody>
+</table>
+<p>LOD1 shows below 35% of the screen and LOD2 below 12%. To change that, open a baked mesh in the Static Mesh Editor
+and set its LOD screen sizes; rebaking and rebuilding keep them. Collision and the walk surface always use full
+detail. Set Lod Levels to 1 for a single level. The advanced <strong>Triangles</strong> line under Rendering shows the triangles
+at each level.</p>
+<h2 id="baking">Baking<a class="headerlink" href="#baking" title="Permanent link">&para;</a></h2>
+<p>A staircase or railing that isn't baked is generated when its level loads, which costs time and, in a game, logs a
+warning. Baking saves it as static mesh assets in the <strong>Generated Asset Path</strong> folder: <code>SM_Stair_&lt;id&gt;</code> or
+<code>SM_Railing_&lt;id&gt;</code> with its levels of detail, lightmap UVs and box collision, and a staircase's walk surface as
+<code>SM_StairWalk_&lt;id&gt;</code>. Identical staircases share one mesh.</p>
+<ul>
+<li><strong>Bake</strong> is at the top of the Details panel, and <strong>Bake All Stairs in Level</strong>, <strong>Bake Selected Stairs</strong> and
+  <strong>Rebuild Baked Stair Meshes in Level</strong> are in the <strong>Tools</strong> menu, under Stair Generator. <strong>Bake Stairs</strong> is also
+  in an actor's right-click menu.</li>
+<li>Changing a baked staircase makes its bake out of date; it's generated again until you bake it. <strong>Bake State</strong>,
+  under <strong>Baking</strong>, shows which.</li>
+<li><strong>Rebuild Baked Stair Meshes in Level</strong> bakes everything again, rebuilding meshes that already exist, for example
+  after updating the plugin.</li>
+<li>Baking can be undone. The new mesh assets stay in the folder; <strong>Delete Unused Stair Meshes</strong> removes them.</li>
+</ul>
+<p>Project-wide settings are in <strong>Project Settings &gt; Plugins &gt; Stair Generator</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generated Asset Path</td>
+<td><code>/Game/StairGenerator/Meshes</code></td>
+</tr>
+<tr>
+<td>On Save Behaviour</td>
+<td>Warn: list unbaked staircases and railings in the Stair Generator message log when a level is saved; or Auto Bake them; or Off</td>
+</tr>
+<tr>
+<td>Triangle Budget</td>
+<td>25,000: Map Check warns about staircases and railings with more triangles than this at full detail; 0 turns the check off</td>
+</tr>
+</tbody>
+</table>
+<p>Cooking also warns in the output log about each staircase and railing that isn't baked.</p>
+<h2 id="checking-a-level">Checking a level<a class="headerlink" href="#checking-a-level" title="Permanent link">&para;</a></h2>
+<p><strong>Map Check</strong> (<strong>Build &gt; Map Check</strong>) lists every staircase and railing in the level with a problem: settings errors
+and warnings, not baked or out of date, over the triangle budget, or an empty material slot. Click the actor's name
+to select it.</p>
+<p><strong>Tools &gt; Delete Unused Stair Meshes</strong> finds baked meshes in the Generated Asset Path folder that no saved asset
+refers to and no open level uses. It lists them and, if you agree, deletes them. Other assets in the folder, and its
+subfolders, are left alone.</p>
+<h2 id="performance">Performance<a class="headerlink" href="#performance" title="Permanent link">&para;</a></h2>
+<p>Triangles at full detail and the two lower levels:</p>
+<table>
+<thead>
+<tr>
+<th>Preset</th>
+<th style="text-align: right;">LOD0</th>
+<th style="text-align: right;">LOD1</th>
+<th style="text-align: right;">LOD2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grand Staircase (Dog-Leg)</td>
+<td style="text-align: right;">9,296</td>
+<td style="text-align: right;">5,456</td>
+<td style="text-align: right;">4,304</td>
+</tr>
+<tr>
+<td>Grand Staircase (Straight)</td>
+<td style="text-align: right;">19,896</td>
+<td style="text-align: right;">11,176</td>
+<td style="text-align: right;">8,568</td>
+</tr>
+<tr>
+<td>Grand Staircase (Flared)</td>
+<td style="text-align: right;">17,282</td>
+<td style="text-align: right;">10,210</td>
+<td style="text-align: right;">8,050</td>
+</tr>
+<tr>
+<td>Grand Staircase (Curved)</td>
+<td style="text-align: right;">21,202</td>
+<td style="text-align: right;">12,986</td>
+<td style="text-align: right;">10,042</td>
+</tr>
+<tr>
+<td>Grand Staircase (Split)</td>
+<td style="text-align: right;">21,676</td>
+<td style="text-align: right;">12,748</td>
+<td style="text-align: right;">9,948</td>
+</tr>
+<tr>
+<td>Georgian Stair (Dog-Leg)</td>
+<td style="text-align: right;">3,754</td>
+<td style="text-align: right;">2,770</td>
+<td style="text-align: right;">2,362</td>
+</tr>
+<tr>
+<td>Spiral Stair</td>
+<td style="text-align: right;">3,128</td>
+<td style="text-align: right;">2,504</td>
+<td style="text-align: right;">1,868</td>
+</tr>
+<tr>
+<td>Winding Stair</td>
+<td style="text-align: right;">1,374</td>
+<td style="text-align: right;">1,374</td>
+<td style="text-align: right;">1,286</td>
+</tr>
+<tr>
+<td>Back Stair</td>
+<td style="text-align: right;">968</td>
+<td style="text-align: right;">968</td>
+<td style="text-align: right;">952</td>
+</tr>
+<tr>
+<td>Modern Open-Riser Stair</td>
+<td style="text-align: right;">698</td>
+<td style="text-align: right;">698</td>
+<td style="text-align: right;">698</td>
+</tr>
+<tr>
+<td>Attic Stair</td>
+<td style="text-align: right;">560</td>
+<td style="text-align: right;">560</td>
+<td style="text-align: right;">536</td>
+</tr>
+<tr>
+<td>Cellar Stair</td>
+<td style="text-align: right;">376</td>
+<td style="text-align: right;">376</td>
+<td style="text-align: right;">352</td>
+</tr>
+</tbody>
+</table>
+<p>Turned balusters cost the most. Fewer <strong>Round Sides</strong>, fewer <strong>Balusters Per Tread</strong>, or square balusters bring a
+staircase down quickly. Bake everything before packaging, and keep the default three levels of detail for mobile
+and standalone VR such as Quest.</p>
+<p>Stairs with square balusters and newels and plain rails have no curved parts to simplify, so their lower levels of
+detail save little. Set <strong>Lod Levels</strong> to 1 on those.</p>
+<h2 id="the-showcase-map">The Showcase map<a class="headerlink" href="#the-showcase-map" title="Permanent link">&para;</a></h2>
+<p>The plugin comes with a Showcase map in its content folder. In the Content Browser, open <strong>Settings</strong> and tick
+<strong>Show Plugin Content</strong>, then open <strong>Stair Generator Content &gt; Showcase &gt; Showcase</strong>. It has:</p>
+<ul>
+<li><strong>Stair hall</strong>: a Grand Staircase (Dog-Leg) in a stairwell off a tiled hall, climbing to a gallery. The gallery's
+  balustrade is a Railing of its own, and the stairwell railing ends on the staircase's top newel post.</li>
+<li><strong>Attic stair</strong>: between walls, with a wall handrail.</li>
+<li><strong>Spiral stair</strong>: up to a platform whose railing ends on the spiral's top post.</li>
+<li><strong>Split stair</strong>: the Grand Staircase (Split), an imperial stair with wall handrails round its landing.</li>
+<li><strong>Grand presets</strong> and <strong>Everyday presets</strong>: every preset, as Place Actors places it.</li>
+</ul>
+<p>Press <strong>Play</strong>. Number keys <strong>1</strong> to <strong>9</strong> move between the views, <strong>Tab</strong> goes to the next, and <strong>F</strong> switches to
+walking, with <strong>WASD</strong> or the arrow keys, <strong>Shift</strong> to run and the right mouse button held to look round; <strong>F</strong> again
+goes back to the tour. In the editor, the views are the Showcase Station cameras in the <strong>Views</strong> folder of the
+Outliner: right-click one and choose <strong>Pilot</strong> to look through it. Everything is baked, into the Showcase's
+<strong>Meshes</strong> folder.</p>
+<p>The Showcase switches to VR by itself when a headset is rendering: in the editor with <strong>Play &gt; VR Preview</strong> (with the
+OpenXR plugin enabled), or on a standalone headset when your project is packaged to start in VR. With the Touch
+controllers, <strong>A</strong> or <strong>X</strong> goes to the next view, <strong>B</strong> or <strong>Y</strong> switches to walking, the left stick moves and the
+right stick turns. Views cut rather than glide, look straight ahead so your head does the looking, and show no text.
+The controllers work through the project's input mappings; if your project only uses Enhanced Input's default mapping
+contexts, OpenXR doesn't pass them on. To check performance on a headset, set the console variable <strong>Showcase.TourSeconds</strong> to a number of seconds,
+for example in the <code>[SystemSettings]</code> section of your Android Engine settings: the tour then moves on by itself and logs
+the average and worst frame time at each view under <strong>LogStairShowcase</strong>. Setting <strong>Showcase.TourScreenshots</strong> as well
+saves a screenshot of each view to <code>Saved/Screenshots</code> and quits after the last one.</p>
+<p>The tour and walking come from the plugin's <strong>StairGeneratorShowcase</strong> module, whose game mode the map uses. Your own
+maps don't use it.</p>
+<p>The materials are <strong>Oak</strong> for treads, <strong>Paint</strong> for risers and stringers, <strong>Mahogany</strong> for railings, and <strong>Black
+Steel</strong> for the spiral's and the modern stair's railings, with <strong>Plaster</strong>, <strong>Tiles</strong> and <strong>Stone</strong> for the rooms.
+Their grain and patterns are worked out in the material from the world position, so they need no textures, and they
+repeat once a metre or less, to suit the stairs' world-scale UVs. Copy them into your project to use them elsewhere.</p>
+<h2 id="scripting">Scripting<a class="headerlink" href="#scripting" title="Permanent link">&para;</a></h2>
+<p>Everything in the Details panel can be set from Blueprint, Python or C++; the components regenerate when you set
+the shape or style. Get the shape, change it and set it back:</p>
+<pre><code class="language-cpp">#include &quot;Components/SplineComponent.h&quot;
+#include &quot;RailingComponent.h&quot;
+#include &quot;StairActors.h&quot;
+#include &quot;StairComponent.h&quot;
+
+void BuildStairs(UWorld* World)
+{
+    AStairActor* Staircase = World-&gt;SpawnActor&lt;AStairActor&gt;();
+    UStairComponent* Stair = Staircase-&gt;GetStair();
+    Stair-&gt;ApplyPreset(EStairPreset::GrandDogLeg);
+
+    FStairShape Shape = Stair-&gt;GetShape();
+    Shape.TotalRise = 320.f;
+    Shape.RiserCount = 18;
+    Stair-&gt;SetShape(Shape);
+
+    FVector Top;
+    if (Stair-&gt;GetTopNewel(EStairSide::Left, Top))
+    {
+        ARailingActor* Gallery = World-&gt;SpawnActor&lt;ARailingActor&gt;();
+        Gallery-&gt;AttachToActor(Staircase, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
+        Gallery-&gt;GetPath()-&gt;SetSplinePoints(TArray&lt;FVector&gt;{ Top, Top + FVector(-300.0, 0.0, 0.0) }, ESplineCoordinateSpace::Local);
+
+        FStairConnection Start;
+        Start.Staircase = Staircase;
+        Start.Side = EStairSide::Left;
+        Gallery-&gt;GetRailing()-&gt;SetStartAt(Start);
+    }
+}
+</code></pre>
+<p>To call this from your own module, add <code>StairGenerator</code> to its dependencies in its <code>.Build.cs</code> file.</p>
+<p>In Python, in the editor:</p>
+<pre><code class="language-python">import unreal
+
+actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+staircase = actors.spawn_actor_from_class(unreal.StairActor, unreal.Vector(0, 0, 0))
+stair = staircase.get_stair()
+stair.apply_preset(unreal.StairPreset.GRAND_DOG_LEG)
+shape = stair.get_shape()
+shape.total_rise = 320
+stair.set_shape(shape)
+ok, summary = unreal.StairGeneratorEditorLibrary.bake_stair_actors([staircase], &quot;&quot;, False)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Member</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AStairActor::GetStair</code>, <code>ARailingActor::GetRailing</code>, <code>GetPath</code></td>
+<td>The staircase and railing components, and a railing actor's spline</td>
+</tr>
+<tr>
+<td><code>GetShape</code>, <code>SetShape</code>, <code>GetRailing</code>, <code>SetRailing</code></td>
+<td>A staircase's settings as <code>FStairShape</code> and <code>FRailingStyle</code></td>
+</tr>
+<tr>
+<td><code>ApplyPreset(EStairPreset)</code></td>
+<td>Apply a preset's shape and railing style</td>
+</tr>
+<tr>
+<td><code>GetTopNewel(EStairSide, FVector&amp;)</code></td>
+<td>Where a side's top newel post stands, in the staircase component's space</td>
+</tr>
+<tr>
+<td><code>GetStairwellRailingPoints</code></td>
+<td>The points Add Stairwell Railing uses</td>
+</tr>
+<tr>
+<td><code>URailingComponent::GetStyle</code>, <code>SetStyle</code>, <code>SetStartAt</code>, <code>SetEndAt</code>, <code>NewelPlacement</code></td>
+<td>A railing's style, joined ends and newel posts</td>
+</tr>
+<tr>
+<td><code>TreadMaterial</code>, <code>StructureMaterial</code>, <code>RailingMaterial</code>, <code>LodLevels</code></td>
+<td>Materials and levels of detail; call <code>Regenerate()</code> after setting them from code</td>
+</tr>
+<tr>
+<td><code>HasErrors</code>, <code>GetMessages</code>, <code>GetTriangleCounts</code></td>
+<td>Problems with the settings, and triangle counts (<code>GetMessages</code> and <code>GetTriangleCounts</code> are C++ only)</td>
+</tr>
+<tr>
+<td><code>IsBakedMeshCurrent</code>, <code>GetBakeHash</code></td>
+<td>Baking state</td>
+</tr>
+<tr>
+<td><code>OnGeometryUpdated</code></td>
+<td>C++ delegate broadcast after the meshes are generated or a bake is shown</td>
+</tr>
+<tr>
+<td><code>Regenerate()</code></td>
+<td>Regenerate now</td>
+</tr>
+</tbody>
+</table>
+<p>In the editor, <code>UStairGeneratorEditorLibrary</code> gives Editor Utility Blueprints and Python <strong>Bake Stair Actors</strong>,
+<strong>Bake Stairs In Level</strong> and <strong>Add Stairwell Railing</strong>. From C++, the <code>StairGeneratorEditor</code> module's <code>StairBaker.h</code>
+has <code>BakeStairs</code>, <code>FindUnbaked</code> and <code>FindUnusedBakedMeshes</code>.</p>
+<p>Generating in a game works but is slower than loading a bake, and logs a warning once for each different staircase.</p>
+<h2 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Curved and spiral stairs don't have start steps, flares, winders or cut stringers; a Cut stringer style is built
+  closed on them.</li>
+<li>Add Stairwell Railing sizes the opening for the top flight only, and isn't offered on curved, spiral and split
+  stairs.</li>
+<li>Balusters and newel posts are made by the generator; using your own meshes for them isn't supported yet.</li>
+<li>Wall handrails assume the wall is at the stair's edge.</li>
+<li>A railing runs straight between its spline's points, not along the curve between them.</li>
+</ul>
+<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The stair is a plain grey checker</td>
+<td>Set its three materials (see <a href="#materials-and-uvs">Materials and UVs</a>)</td>
+</tr>
+<tr>
+<td>"Generated at load" warning in the output log</td>
+<td>The stair isn't baked or changed since baking. Use Map Check, then bake</td>
+</tr>
+<tr>
+<td>No handles in the viewport</td>
+<td>Select the staircase actor, and fix any errors shown at the top of its Details panel</td>
+</tr>
+<tr>
+<td>A joined railing doesn't follow the staircase</td>
+<td>Check Start At or End At names the staircase, and that the railing's path isn't a Closed Loop</td>
+</tr>
+<tr>
+<td>A setting seems to be missing</td>
+<td>The Details panel hides settings that don't apply to the chosen layout and options</td>
+</tr>
+<tr>
+<td>Characters fall through the stairs</td>
+<td>Check Walk Surface Profile blocks your character's collision channel</td>
+</tr>
+<tr>
+<td>A baked staircase looks out of date after updating the plugin</td>
+<td>Use Rebuild Baked Stair Meshes in Level</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      © TechnoMyth
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "toc.follow", "search.highlight"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
