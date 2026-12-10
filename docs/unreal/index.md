@@ -5,7 +5,7 @@ U and split stairs, winders, curved and spiral stairs, with nosed treads, string
 moulded handrails, curtails and volutes. Stairs update as you edit them, come with collision that's comfortable to
 walk and teleport on, and bake to static mesh assets for shipping.
 
-It supports Unreal Engine 5.6, 5.7 and 5.8, on Windows and Android, including Meta Quest. Every length is in
+It supports Unreal Engine 5.6, 5.7, 5.8 and 5.9, on Windows and Android, including Meta Quest. Every length is in
 centimetres.
 
 To read this manual in Unreal, choose **Tools > Stair Generator Manual**, or press **Manual** at the top of a

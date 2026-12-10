@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.0.1] - 2026-12-10
+
+Existing stairs and railings are unchanged.
+
+### Added
+
+- Unreal Engine 5.9 support.
+
+### Changed
+
+- The plugin links to its Fab page, and the download includes this changelog and the licence.
+
 ## [1.0.0] - 2026-11-30
 
 The first release.
